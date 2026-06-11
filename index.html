@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>groovia.finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'IM Fell English',serif;background:#F5EDD8;color:#2C1A0E;min-height:100vh;padding:1.5rem 1rem 3rem}
+    .dash{max-width:480px;margin:0 auto}
+    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+    .wordmark{font-family:'UnifrakturMaguntia',cursive;font-size:28px;color:#7B2D8B;letter-spacing:.5px}
+    .wordmark em{font-style:normal;color:#C9A84C}
+    .sub{font-size:12px;color:#7B5C3A;font-style:italic;margin-top:2px}
+    .verdict-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:500;background:#2A4A1E;color:#B8E0A0;border:0.5px solid #4A7A34}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+    .metric{padding:.9rem;border-radius:10px;border:0.5px solid #C9A84C55;background:#FBF6EE}
+    .m-label{font-size:11px;color:#7B5C3A;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;font-style:italic}
+    .m-val{font-size:19px;font-weight:500;color:#2C1A0E;line-height:1}
+    .m-val.g{color:#2A4A1E} .m-val.a{color:#7B3A10}
+    .m-chip{display:inline-block;margin-top:5px;font-size:11px;padding:2px 8px;border-radius:3px;font-style:italic}
+    .m-chip.g{background:#2A4A1E22;color:#2A4A1E;border:0.5px solid #2A4A1E55}
+    .m-chip.a{background:#7B3A1022;color:#7B3A10;border:0.5px solid #7B3A1055}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+    .card{background:#FBF6EE;border:0.5px solid #C9A84C55;border-radius:10px;padding:1rem 1.1rem;margin-bottom:8px}
+    .card-label{font-size:11px;color:#7B5C3A;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.9rem;font-style:italic}
+    .goal-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+    .goal-main{font-size:21px;font-weight:500;color:#2A4A1E}
+    .goal-target{font-size:12px;color:#7B5C3A;font-style:italic}
+    .goal-track{height:6px;background:#E8DCC8;border-radius:99px;overflow:hidden}
+    .goal-fill{height:100%;border-radius:99px;background:#4A7A34;width:0;transition:width .8s cubic-bezier(.4,0,.2,1)}
+    .goal-note{margin-top:7px;font-size:11px;color:#7B5C3A;font-style:italic}
+    .leg{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+    .leg-row{display:flex;align-items:center;gap:7px;font-size:12px}
+    .leg-sq{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+    .leg-name{flex:1;color:#4A3728}
+    .leg-pct{font-size:11px;color:#7B5C3A;font-style:italic}
+    .leg-val{font-weight:500;color:#2C1A0E;font-size:12px}
+    .tx-list{display:flex;flex-direction:column}
+    .tx{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid #C9A84C33}
+    .tx:last-child{border-bottom:none;padding-bottom:0}
+    .tx-ico{width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .tx-body{flex:1;min-width:0}
+    .tx-name{font-size:13px;font-weight:500;color:#2C1A0E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tx-meta{font-size:11px;color:#7B5C3A;font-style:italic;margin-top:1px}
+    .tx-amt{font-size:13px;font-weight:500;color:#7B1C1C;white-space:nowrap}
+    .cta{margin-top:1.5rem;text-align:center}
+    .cta button{font-size:14px;padding:10px 28px;border-radius:4px;font-family:'IM Fell English',serif;font-style:italic;background:#7B2D8B;color:#F5E6C8;border:1px solid #C9A84C;cursor:pointer;letter-spacing:.03em}
+    .cta button:hover{background:#6A2578}
+  </style>
+</head>
+<body>
+<div class="dash">
+  <div class="top">
+    <div>
+      <div class="wordmark">groovia<em>.</em>finance</div>
+      <div class="sub">junho de 2026</div>
+    </div>
+    <div class="verdict-pill">✦ mês verde</div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="m-label">Renda</div><div class="m-val">R$ 1.000</div><span class="m-chip g">fixo</span></div>
+    <div class="metric"><div class="m-label">Gasto</div><div class="m-val a">R$ 743</div><span class="m-chip a">74%</span></div>
+    <div class="metric"><div class="m-label">Saldo</div><div class="m-val g">R$ 257</div><span class="m-chip g">↑ meta ok</span></div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <div class="card-label">Meta de poupança</div>
+      <div class="goal-row"><div class="goal-main">R$ 257</div><div class="goal-target">meta R$ 100</div></div>
+      <div class="goal-track"><div class="goal-fill" id="gfill"></div></div>
+      <div class="goal-note">257% da meta atingida</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Por categoria</div>
+      <div style="position:relative;height:88px;margin-bottom:7px">
+        <canvas id="donut"></canvas>
+      </div>
+      <div class="leg">
+        <div class="leg-row"><span class="leg-sq" style="background:#4A7A34"></span><span class="leg-name">Alimentação</span><span class="leg-val">R$ 380</span><span class="leg-pct">51%</span></div>
+        <div class="leg-row"><span class="leg-sq" style="background:#1A3A6B"></span><span class="leg-name">Transporte</span><span class="leg-val">R$ 150</span><span class="leg-pct">20%</span></div>
+        <div class="leg-row"><span class="leg-sq" style="background:#C9A84C"></span><span class="leg-name">Vestuário</span><span class="leg-val">R$ 173</span><span class="leg-pct">23%</span></div>
+        <div class="leg-row"><span class="leg-sq" style="background:#7B2D8B"></span><span class="leg-name">Outro</span><span class="leg-val">R$ 40</span><span class="leg-pct">5%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Evolução semanal</div>
+    <div style="position:relative;height:130px">
+      <canvas id="bars"></canvas>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:0">
+    <div class="card-label">Últimos lançamentos</div>
+    <div class="tx-list">
+      <div class="tx"><div class="tx-ico" style="background:#4A7A3420">🍽️</div><div class="tx-body"><div class="tx-name">Almoço no RU</div><div class="tx-meta">Alimentação · 11 jun</div></div><div class="tx-amt">−R$ 12,50</div></div>
+      <div class="tx"><div class="tx-ico" style="background:#1A3A6B20">🚌</div><div class="tx-body"><div class="tx-name">Bilhete mensal</div><div class="tx-meta">Transporte · 01 jun</div></div><div class="tx-amt">−R$ 150,00</div></div>
+      <div class="tx"><div class="tx-ico" style="background:#C9A84C20">👕</div><div class="tx-body"><div class="tx-name">Tênis</div><div class="tx-meta">Vestuário · 03 jun</div></div><div class="tx-amt">−R$ 93,00</div></div>
+      <div class="tx"><div class="tx-ico" style="background:#C9A84C20">👕</div><div class="tx-body"><div class="tx-name">Camiseta</div><div class="tx-meta">Vestuário · 05 jun</div></div><div class="tx-amt">−R$ 80,00</div></div>
+      <div class="tx"><div class="tx-ico" style="background:#7B2D8B20">📦</div><div class="tx-body"><div class="tx-name">Spotify</div><div class="tx-meta">Outro · 01 jun</div></div><div class="tx-amt">−R$ 21,90</div></div>
+    </div>
+  </div>
+
+  <div class="cta"><button>✦ fechar junho ✦</button></div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{
+  document.getElementById('gfill').style.width='100%';
+  new Chart(document.getElementById('donut'),{
+    type:'doughnut',
+    data:{labels:['Alimentação','Transporte','Vestuário','Outro'],
+      datasets:[{data:[380,150,173,40],backgroundColor:['#4A7A34','#1A3A6B','#C9A84C','#7B2D8B'],borderWidth:0,hoverOffset:3}]},
+    options:{cutout:'72%',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`R$ ${c.raw}`}}}}
+  });
+  new Chart(document.getElementById('bars'),{
+    type:'bar',
+    data:{labels:['Sem 1','Sem 2','Sem 3','Sem 4'],
+      datasets:[{data:[210,185,198,150],backgroundColor:['#7B2D8B30','#7B2D8B30','#7B2D8B30','#7B2D8B60'],borderColor:'#7B2D8B',borderWidth:1.5,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`R$ ${c.raw}`}}},
+      scales:{x:{grid:{display:false},ticks:{font:{size:11,family:'IM Fell English, serif'},color:'#7B5C3A',autoSkip:false}},y:{display:false,min:0,max:280}}}
+  });
+});
+</script>
+</body>
+</html>
